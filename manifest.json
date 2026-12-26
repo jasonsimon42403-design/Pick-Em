@@ -1,0 +1,10 @@
+{
+  "name": "Family Pick'Em",
+  "short_name": "Pick'Em",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1117",
+  "theme_color": "#1a1d27",
+  "icons": [{ "src": "icon.png?v=1", "sizes": "1024x1024", "type": "image/png" }]
+}
