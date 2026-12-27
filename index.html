@@ -381,6 +381,9 @@ select.finput option{background:#1a1d27}
 .sgl .sgt.p{background:var(--tc);box-shadow:inset 6px 0 0 var(--ac),inset 0 0 0 2px var(--ac),inset 7px 0 0 rgba(0,0,0,.6),inset 0 0 0 3px rgba(0,0,0,.6)}.sgl .sgt.w{background:var(--tc);box-shadow:inset 6px 0 0 var(--ok),inset 0 0 0 2px var(--ok),inset 7px 0 0 rgba(0,0,0,.6),inset 0 0 0 3px rgba(0,0,0,.6)}.sgl .sgt.l{background:var(--tc);box-shadow:inset 6px 0 0 var(--dn),inset 0 0 0 2px var(--dn),inset 7px 0 0 rgba(0,0,0,.6),inset 0 0 0 3px rgba(0,0,0,.6)}.sgl .sgt.t{background:var(--tc);box-shadow:inset 6px 0 0 #aab,inset 0 0 0 2px #aab}
 .sgl .sgk{width:22px;height:22px;line-height:22px;border-radius:50%;font-size:14px;text-shadow:none}.sgl .sgt.p .sgk{background:var(--ac);color:#000}.sgl .sgt.w .sgk{background:var(--ok);color:#000}.sgl .sgt.l .sgk{background:var(--dn);color:#fff}.sgl .sgt.t .sgk{background:#aab;color:#000}.sgl .sgt:not(.p):not(.w):not(.l):not(.t) .sgk{width:0;margin-left:-6px}.sgl.R .sgt:not(.p):not(.w):not(.l):not(.t) .sgk{width:22px;margin:0}
 .sgl .sgt.dk:not(.out),.sgl .sgt.dk:not(.out):disabled{color:#111;text-shadow:none}.sgl .sgt.dk:not(.out) .sgr,.sgl .sgt.dk:not(.out) .sgn small{color:rgba(0,0,0,.72)}.sgl .sgt.dk.p .sgk{background:#111;color:var(--ac)}.sgl .sgt.dk.p{box-shadow:inset 6px 0 0 #111,inset 0 0 0 3px #111}.gtl.dk{color:#111}.gtl.dk .gtn,.gtl.dk .gtr{text-shadow:none}.sgl .sgt img{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}@media(max-width:350px){.sgl.R .sgt{gap:7px;padding:0 9px}.sgl.R .sgt.hs .sgr{display:none}}.sgl .sgt.out{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),var(--tc)}.sgl .sgt.out>*:not(.sgk){opacity:.65}.sgl.C .sgc:not(.w) .sgk{width:20px;height:20px;line-height:20px;font-size:13px}.sgl.C .sgc:not(.w) .sgt:not(.p):not(.w):not(.l):not(.t) .sgk{width:0}
+.gcn{background:var(--bg);border:1px solid var(--br);border-radius:12px;padding:13px 14px;font-size:15px;line-height:1.4;color:var(--mu)}.gco{background:var(--bg);border:1px solid var(--br);border-radius:12px;overflow:hidden;font-size:15px}.gco>div{display:grid;grid-template-columns:minmax(0,1fr) 82px 82px;align-items:center;padding:9px 10px 9px 12px;min-height:26px}.gco>div+div{border-top:1px solid var(--br)}.gco>div>span+span{text-align:center}.gco>div>span+span>span{display:block;white-space:nowrap}.gco>div>span .gcr{display:block;font-size:17px;line-height:1.3}.gco small{font-size:12px;color:var(--mu)}.gch{font-size:14px;color:var(--mu)}.gch b,.gch strong{display:block;color:var(--tx);line-height:1.25}.gch strong{font-family:var(--fd);font-size:17px}.gcq{display:flex;align-items:center;gap:9px;min-width:0}.gcq>span{min-width:0;overflow-wrap:anywhere;line-height:1.2}.gcq img,.gcq .gix,.gsr img,.gsr .gix{width:24px;height:24px;object-fit:contain;flex:none}
+.gsb{display:flex;border:1px solid var(--br);border-radius:12px;overflow:hidden;font-family:var(--fd);font-weight:800;font-size:16px;gap:2px}.gsb>div{min-width:118px;box-sizing:border-box;padding:9px 13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);white-space:nowrap;display:flex;align-items:center;gap:7px}.gsb>div+div{justify-content:flex-end}.gsb b{font-size:23px;line-height:1.1}
+.gsr{margin-top:8px}.gsr>div{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid var(--br);font-size:15px}.gsr>div>span{color:var(--mu);min-width:42px;flex:none;white-space:nowrap}.gsr b{min-width:0;overflow:hidden;text-overflow:ellipsis}.gsr em{margin-left:auto;font-style:normal;white-space:nowrap}.gsr small,.gsr .mu{color:var(--mu)}.gsm{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;box-sizing:border-box;text-decoration:none}
 </style>
 <!-- Cloud-sync library is loaded from JavaScript (see loadCloudLibrary below), and ONLY when
      the app is online. The offline build skips it entirely, so it never makes a failed request. -->
@@ -1607,7 +1610,11 @@ function stripDiffOnlyFields(o){ if(!o||typeof o!=='object')return o; NONSYNC_DI
 // Newest first. `current:true` marks the version whose notes show in the "What's new" blurb.
 // From here, versions increment by 0.0.1 (1.0.1, 1.0.2, ...). Add a new entry on top per release.
 const CHANGELOG=[
-  {v:'1.22.9', date:'12/26/26', current:true, title:'Team Colors in Every Size', notes:[
+  {v:'1.22.10', date:'12/26/26', current:true, title:'Common Opponents and Past Meetings', notes:[
+    'Game info shows the teams both sides have played this season, with every score. If they played more than once, the record is on top.',
+    'Under that is the last 10 times the two teams played each other, or however many there were.',
+  ]},
+  {v:'1.22.9', date:'12/26/26', current:false, title:'Team Colors in Every Size', notes:[
     'Regular and Compact show each team’s color behind it, like Large.',
     'Your pick has a gold outline. It turns green when you’re right and red when you miss.',
   ]},
@@ -8250,12 +8257,12 @@ function ntNudge(){
 }
 
 // ── Game info ── one button on each card opens everything about that game: win chance, news, what's on the line, form, stats, box score.
-const GI={key:null,tab:'',five:0,c:{}}, GI_H='pem_hist', GI_TRK='pem_coach';
+const GI={key:null,tab:'',five:0,all:0,co:0,c:{}}, GI_H='pem_hist', GI_TRK='pem_coach';
 function giSlot(key){ return `<button class="gib" onclick="giOpen('${esc(key)}')">Game info <span aria-hidden="true">›</span></button>`; }
 function giDone(x){ return !!(x.win||x.tie||(x.g&&(x.g.winner||x.g.tie))); }
 function giSeries(x){ return x.feed==='bsb'&&!((x.g||((S.games.bsb||{})[x.wk]||[])[+String(x.key).split('-g')[1]])||{}).single; }
 function giLive(x){ const m=exFind(x); return !!((STX[x.key]||{}).live||(m&&m.ev.st==='in')||(m&&m.ev.done&&!giDone(x))); }
-function giOpen(key){ const x=stGame(key); if(!x)return; GI.key=key; GI.five=0; GI.tab=giDone(x)||giLive(x)||(giSeries(x)&&x.iso&&Date.now()>easternToMs(x.iso.slice(0,10)+'T12:00'))?'box':'pre'; giStats(); giLoad(key); giDraw(); clearInterval(GI.tm); GI.tm=setInterval(giStats,20000); }
+function giOpen(key){ const x=stGame(key); if(!x)return; GI.key=key; GI.five=GI.all=GI.co=0; GI.tab=giDone(x)||giLive(x)||(giSeries(x)&&x.iso&&Date.now()>easternToMs(x.iso.slice(0,10)+'T12:00'))?'box':'pre'; giStats(); giLoad(key); giDraw(); clearInterval(GI.tm); GI.tm=setInterval(giStats,20000); }
 function giClose(){ GI.key=null; clearInterval(GI.tm); const e=document.getElementById('gisheet'); if(e)e.remove(); }
 function giStats(){ const k=GI.key, c=STX[k]; if(!k||document.hidden)return; const x=stGame(k); if(!x)return; const lv=giLive(x)||(x.t!=null&&!giDone(x)&&Date.now()>x.t); if(!c||(!c.busy&&(c.err||Date.now()-c.at>(lv?4e4:18e5))))stLoad(k); }
 const giLogo=(t,sp)=>{ const u=luVariant(t,teamUsesDarkLogo(t)||DARK_LOGOS.has(t),sp); return u?`<img src="${u}" onerror="this.style.visibility='hidden'" alt="">`:'<i class="gix"></i>'; };
@@ -8288,18 +8295,77 @@ function giPre(x){
   if(N.length&&!giDone(x))h+=lb('Team news')+N.map(n=>{ const a=`${giLogo(n.team,sp)}<div><em class="${n.k[1]}">${n.k[0]}</em><b>${esc(n.h)}</b><small>${esc(n.s)}</small></div>`; return n.u?`<a class="giw" href="${esc(n.u)}" target="_blank" rel="noopener">${a}<span aria-hidden="true">›</span></a>`:`<div class="giw">${a}</div>`; }).join('');
   if(!giSeries(x)&&c.otl)h+=lb(giDone(x)?'What was on the line':'What’s on the line')+[x.a,x.b].map((t,i)=>{ const o=c.otl[i], R=T[i]; if(!o)return ''; const L=(l,k,col)=>l.length?`<div class="gio"><i style="color:var(--${col})">${k}</i><span>${l.map(esc).join('<br>')}</span></div>`:''; return `<div class="gig" style="border-color:${giAcc(t)}"><b>${R.rank?'#'+R.rank+' ':''}${esc(t)}, ${giRec(R)}</b>${L(o.w,'Win','ok')}${L(o.l,'Lose','dn')}</div>`; }).join('');
   if(T[0]&&T[1]&&(T[0].g.length||T[1].g.length)){ const i=GI.five; h+=lb('Last 5 games')+`<div class="git gi5">${[x.a,x.b].map((t,k)=>`<button class="${i===k?'on':''}" aria-pressed="${i===k}" onclick="GI.five=${k};giDraw()">${esc(t)}</button>`).join('')}</div>`+(T[i].g.slice(-5).reverse().map(g=>`<div class="gi5r"><span class="d">${g.d}</span><span class="v">${g.v}</span>${g.logo?`<img src="${esc(g.logo)}" onerror="this.style.visibility='hidden'" alt="">`:'<i class="gix"></i>'}<b>${g.rk?`<small>${g.rk}</small> `:''}${esc(g.o)}</b><span class="s"><i style="color:var(--${g.r==='W'?'ok':g.r==='L'?'dn':'mu'})">${g.r}</i> ${g.f}-${g.z}${g.ot?` <small>${g.ot}</small>`:''}</span></div>`).join('')||'<div class="ntn">No games yet this season.</div>'); }
+  h+=giCommon(x,T,lb)+giSer(x,c,lb);
   if(c.busy)h+='<div class="stn">Loading\u2026</div>'; else if(!T[0]&&!N.length)h+='<div class="stn">No preview for this game right now.</div>'; return h;
+}
+// ── Common opponents and series history ──
+const giNm=t=>t.length>10?teamAbbr(t):t;
+function giCommon(x,T,lb){ // teams both sides have already played this season
+  if(!T[0]||!T[1]||!(T[0].g.length||T[1].g.length))return ''; const by=T.map(R=>{ const m=new Map(); R.g.forEach(g=>{ if(+g.oid>0){ if(!m.has(g.oid))m.set(g.oid,[]); m.get(g.oid).push(g); } }); return m; });
+  const C=[...by[0].keys()].filter(k=>by[1].has(k)).map(k=>({A:by[0].get(k),B:by[1].get(k)})).sort((p,q)=>Math.max(...q.A.concat(q.B).map(g=>g.t))-Math.max(...p.A.concat(p.B).map(g=>g.t)));
+  const h=lb('Common opponents'); if(!C.length)return h+`<div class="gcn">${esc(x.a)} and ${esc(x.b)} ${giDone(x)?'hadn’t played any of the same teams before this game':'haven’t played any of the same teams this season'}.</div>`;
+  const rec=L=>{ const n=r=>L.filter(g=>g.r===r).length, t=n('T'); return n('W')+'-'+n('L')+(t?'-'+t:''); }, col=r=>r==='W'?'ok':r==='L'?'dn':'mu', max=C.some(c=>c.A.length>1||c.B.length>1)?5:8;
+  const cell=L=>{ const w=L.filter(g=>g.r==='W').length, l=L.filter(g=>g.r==='L').length; return (L.length>1?`<b class="gcr" style="color:var(--${w>l?'ok':w<l?'dn':'mu'})">${rec(L)}</b>`:'')+L.map(g=>`<span><b style="color:var(--${col(g.r)})">${g.r}</b> ${g.f}-${g.z}${g.ot?` <small>${g.ot}</small>`:''}</span>`).join(''); };
+  const S=GI.co?C:C.slice(0,max);
+  return h+`<div class="gco"><div class="gch"><span>This season</span>${[[x.a,'A'],[x.b,'B']].map(([t,k])=>`<span><b>${esc(giNm(t))}</b><strong>${rec(C.flatMap(c=>c[k]))}</strong></span>`).join('')}</div>${S.map(c=>{ const g=c.A[0]; return `<div><span class="gcq">${g.logo?`<img src="${esc(g.logo)}" onerror="this.style.visibility='hidden'" alt="">`:'<i class="gix"></i>'}<span>${esc(g.o)}</span></span><span>${cell(c.A)}</span><span>${cell(c.B)}</span></div>`; }).join('')}</div>`+(C.length>max?`<button class="btn bg_ gsm" onclick="GI.co=${GI.co?0:1};giDraw()">${GI.co?'Show fewer':`Show all ${C.length} teams`}</button>`:'');
+}
+// Past meetings never change, so each matchup is worked out once and kept on this device.
+const SER_K='pem_ser'; let _ser=null;
+function serStore(){ if(!_ser){ try{ _ser=JSON.parse(localStorage.getItem(SER_K)||'{}')||{}; }catch(e){ _ser={}; } } return _ser; }
+function serSave(k,v){ const s=serStore(); s[k]=v; Object.keys(s).sort((a,b)=>s[b].at-s[a].at).slice(80).forEach(q=>delete s[q]); try{ localStorage.setItem(SER_K,JSON.stringify(s)); }catch(e){} }
+const SER_J={}; // baseball: ESPN leaves super regionals and the College World Series off team schedules, but its June scoreboard has them
+function serJune(y){ return SER_J[y]||(SER_J[y]=giTry(`${EX_SITE}${EX_BB}/scoreboard?dates=${y}06&limit=300`).catch(e=>{ if(/espn 4/.test(e.message))return {}; delete SER_J[y]; throw e; })); }
+async function serList(path,id,y){ // one team's past season: every finished game, and whether ESPN's list adds up to the team's record
+  const get=tp=>giTry(`${EX_SITE}${path}/teams/${id}/schedule?season=${y}&seasontype=${tp}`).catch(e=>{ if(/espn 4/.test(e.message))return {}; throw e; }), L=await Promise.all([get(2),get(3),path===EX_BB?serJune(y):{}]), seen={}, g=[]; let rec=0;
+  L.flatMap(j=>j.events||[]).forEach(e=>{ const k=(e.competitions||[])[0]; if(!k)return; const q=k.competitors||[], me=q.find(z=>z.team&&String(z.team.id)===String(id)), op=q.find(z=>z!==me); if(!me||!op||!op.team)return; const tot=(Array.isArray(me.record)?me.record:me.records||[]).find(z=>z.type==='total')||{};
+    rec=Math.max(rec,(tot.displayValue||tot.summary||'').split('-').reduce((p,z)=>p+(+z||0),0)); if(seen[e.id])return; seen[e.id]=1; const st=(k.status||{}).type||{}; if(!st.completed||/CANCEL|POSTPON/.test(st.name||''))return;
+    const v=z=>parseInt(z.score&&(z.score.displayValue!=null?z.score.displayValue:z.score),10), a=v(me), b=v(op); if(isNaN(a)||isNaN(b))return; const so=/\bSO\b/.test(st.shortDetail||''), r=so||(a===b&&!me.winner&&!op.winner)?'T':a>b||(a===b&&me.winner)?'W':'L';
+    g.push({id:String(e.id),o:String(op.team.id),q:[new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date(e.date)),y,a,b,(/(\d*OT|SO)\b/.exec(st.shortDetail||'')||[])[1]||'',r]}); });
+  const n=g.length; return {g,st:!Object.keys(seen).length?'none':(rec&&rec>=n*.8?n>=rec:path===EX_HK&&!rec&&y>2023&&y<2027&&n>27&&!(id==='284'&&y===2025))?'ok':'short'}; // ESPN has no hockey records for 2024-26: every team's count was checked by hand against its real record, and only Stonehill 2025 is still a game short
+}
+const SER_ADD=[['103','104',['2024-02-05',2024,3,4,'','L']],['2349','2437',['2024-01-05',2024,3,4,'OT','L']]]; // hockey games ESPN doesn't have at all
+async function serSeason(path,a,b,y){ // every meeting that season, or null if we can't be sure we have them all. One complete team is enough: a meeting is on both teams' lists
+  const add=path===EX_HK?SER_ADD.filter(q=>q[2][1]===y&&((q[0]===a&&q[1]===b)||(q[0]===b&&q[1]===a))).map(q=>q[0]===a?q[2]:serFlip(q[2])):[];
+  const A=await serList(path,a,y); if(A.st==='ok')return A.g.filter(g=>g.o===b).map(g=>g.q).concat(add); const B=await serList(path,b,y); if(B.st==='ok')return B.g.filter(g=>g.o===a).map(g=>serFlip(g.q)).concat(add);
+  return A.st==='none'&&B.st==='none'&&(path===EX_FB?y===2020:y===2021)?[]:null; // some teams sat out the 2020-21 school year
+}
+async function serPast(path,a,b,y){ // {y0,g}: back from last season until there are 10 meetings or a season we can't be sure of
+  const first={[EX_FB]:2001,[EX_BK]:2003,[EX_HK]:2004}[path]||2010, G=[]; let y0=y;
+  for(let yr=y-1;yr>=first&&G.length<10;yr-=4){ const ys=[0,1,2,3].map(k=>yr-k).filter(k=>k>=first), R=await Promise.all(ys.map(k=>serSeason(path,a,b,k))); for(let i=0;i<ys.length;i++){ if(!R[i])return {y0,g:G}; G.push(...R[i]); y0=ys[i]; if(G.length>=10)break; } } return {y0,g:G,all:1};
+}
+const serFlip=q=>[q[0],q[1],q[3],q[2],q[4]||'',q[5]==='W'?'L':q[5]==='L'?'W':q[5]];
+async function serFix(L,a,b){ // ESPN lists some hockey games as 0-0 because it never got the score. The NCAA has it; if not, '?' = score missing
+  let n=0; await Promise.all(L.filter(q=>q[2]===0&&q[3]===0&&q[5]!=='W'&&q[5]!=='L'&&!q[6]).map(async q=>{ let g=null; try{ g=(await ncFind('MIH',{iso:q[0],a,b},[0]))[0]; }catch(e){} if(g&&g.st!=='P'&&g.a!=null&&g.b!=null){ q[2]=g.a; q[3]=g.b; q[5]=g.a>g.b?'W':g.a<g.b?'L':'T'; q[6]=1; n++; } else q[5]='?'; })); return n;
+}
+async function serLoad(x,F,ids,c){
+  const [a,b]=ids.map(String), T=c.T||[], R=[0,1].map(i=>T[i]&&T[i].full?i:-1).find(i=>i>=0), y=R==null?0:T[R].y; if(!(+a>0)||!(+b>0)||a===b||!y){ c.ser=null; return; } if(!c.ser||!c.ser.g)c.ser={wait:true}; exPatch();
+  const sw=+a>+b, lo=sw?b:a, hi=sw?a:b, k=F.path.split('/')[1]+'|'+lo+'|'+hi, S0=serStore(); let o=S0[k]; if(o&&o.thru!==y-1)o=null;
+  if(!o){ const p=await serPast(F.path,lo,hi,y); o={thru:y-1,at:Date.now(),y0:p.y0,g:p.g,all:p.all}; serSave(k,o); }
+  const hk=F.path===EX_HK; if(hk&&await serFix(o.g,sw?x.b:x.a,sw?x.a:x.b))serSave(k,o);
+  const now=T[R].g.filter(g=>g.oid===(R?a:b)).map(g=>{ const q=[new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date(g.t)),y,g.f,g.z,g.ot,g.so?'T':g.r]; return R?serFlip(q):q; });
+  if(hk)await serFix(now,x.a,x.b); c.ser={y0:o.y0,y,all:o.all,g:o.g.map(q=>sw?serFlip(q):q).concat(now).sort((p,q)=>p[0]<q[0]?1:-1).slice(0,10)};
+}
+const serBar=(t,vs)=>{ let c=teamColor(t); if(vs){ const o=teamColor(vs), a=teamAccent(t); if(giFar(c,o)<34)c=giFar(a,o)>=90?a:'#6b7385'; } return `background:${c}${giLum(c)>165?';color:#111;text-shadow:none':''}`; };
+function giSer(x,c,lb){ // the last 10 times they played, or however many there were
+  const s=c.ser, p=EX_FEED[x.feed].path; let h=lb('Series history'); if(!s)return ''; if(s.wait)return h+'<div class="gcn">Looking up past meetings\u2026</div>'; if(s.err)return h+'<div class="gcn">Couldn’t load past meetings right now.</div>';
+  const G=s.g, n=r=>G.filter(g=>g[5]===r).length, w=n('W'), l=n('L'), t=n('T'), miss=n('?'), done=giDone(x), N=s.y-s.y0, yrs=N>1?`in the last ${N} years`:'since last season', sp=giSport(x);
+  if(!G.length)return h+`<div class="gcn">${N?`${esc(x.a)} and ${esc(x.b)} ${done?'hadn’t played each other '+(N>1?`in the ${N} years before this`:'since the season before')+' ':'haven’t played '+yrs}`.trim():'ESPN’s past seasons are missing games for these teams, so there’s nothing to show'}.</div>`;
+  h=lb(G.length>1?`Last ${G.length} meetings`:'Last meeting'); const r0=G[0][5]; let k=0; while(k<G.length&&G[k][5]===r0)k++; const who=esc(r0==='W'?x.a:x.b), L=[];
+  if(G.length<10&&s.all)L.push(`They’ve only played ${G.length===1?'once':G.length===2?'twice':G.length+' times'} ${yrs}.`); if(t)L.push(`${t} tie${t===1?'':'s'}${p===EX_HK?' (shootouts count as ties)':''}.`); if(miss)L.push(`${miss===1?'One score is':miss+' scores are'} missing.`); if(G.length>1&&r0!=='?')L.push(r0==='T'?'The last one was a tie.':k===1?`${who} won the last one.`:`${who} won ${k===G.length?(k===2?'both':'all '+k):'the last '+k}.`); if(done)L.push('This game isn’t counted.');
+  const bar=(q,v,o)=>`<div style="flex:${Math.max(v,.01)};${serBar(q,o)}">${o?`<b>${v}</b> ${esc(giNm(q))}`:`${esc(giNm(q))} <b>${v}</b>`}</div>`, S=GI.all?G:G.slice(0,5), day=d=>{ const m=d.split('-'); return p===EX_FB?m[0]:`${+m[1]}/${+m[2]}/${m[0].slice(2)}`; };
+  return h+`<div class="gsb">${bar(x.a,w)}${bar(x.b,l,x.a)}</div><div class="gin">${L.join(' ')}</div>
+    <div class="gsr">${S.map(g=>{ const q=g[5]==='W'?x.a:g[5]==='L'?x.b:'', hi=Math.max(g[2],g[3]), lo=Math.min(g[2],g[3]); return `<div><span>${day(g[0])}</span>${q?giLogo(q,sp)+`<b>${esc(q)}</b>`:`<i class="gix"></i><b class="mu">${g[5]==='?'?'Score missing':'Tie'}</b>`}<em>${g[5]==='?'?'':hi+'-'+lo}${g[4]?` <small>${g[4]}</small>`:''}</em></div>`; }).join('')}</div>`+(G.length>5?`<button class="btn bg_ gsm" onclick="GI.all=${GI.all?0:1};giDraw()">${GI.all?'Show fewer':`Show all ${G.length} games`}</button>`:'');
 }
 const giRec=R=>R.w+'-'+R.l+(R.t?'-'+R.t:'');
 const giOrd=n=>['','First','Second','Third','Fourth','Fifth','Sixth'][n]||ordinal(n), giNum=n=>['zero','one','two','three','four','five','six','seven','eight','nine'][n]||String(n);
 async function giTry(u){ try{ return await exGet(u); }catch(e){ if(/espn 4/.test(e.message))throw e; await new Promise(z=>setTimeout(z,700)); return exGet(u); } }
 async function giLoad(key){
-  const old=GI.c[key]; if(old&&(old.busy||Date.now()-old.at<(old.err?2e4:6e5)))return; const x=stGame(key); if(!x)return; const c=GI.c[key]={busy:true,d:old&&old.d,at:Date.now(),T:old&&old.T,otl:old&&old.otl,news:old&&old.news,out:old&&old.out,p:old&&old.p,line:old&&old.line}, F=EX_FEED[x.feed];
+  const old=GI.c[key]; if(old&&(old.busy||Date.now()-old.at<(old.err?2e4:6e5)))return; const x=stGame(key); if(!x)return; const c=GI.c[key]={busy:true,d:old&&old.d,ser:old&&old.ser,at:Date.now(),T:old&&old.T,otl:old&&old.otl,news:old&&old.news,out:old&&old.out,p:old&&old.p,line:old&&old.line}, F=EX_FEED[x.feed];
   try{
     let m=exFind(x), ids=m?(m.sw?[m.ev.hid,m.ev.aid]:[m.ev.aid,m.ev.hid]):[exTeamId(F.path,x.a),exTeamId(F.path,x.b)];
     if((!m||!ids[0]||!ids[1]||m.ev.vn===undefined)&&x.iso){ const tmp={}; for(const n of giSeries(x)?[0,1,-1]:[0]){ exParse(F.path,await giTry(EX_SITE+F.path+'/scoreboard?dates='+ncShift(x.iso.slice(0,10),n).replace(/-/g,'')+(F.g?'&groups='+F.g:'')+'&limit=400'),v=>{ tmp[v.id]=v; return false; }); const q=exFind(x,Object.values(tmp)); if(q)m=q; if(q)break; } ids=m?(m.sw?[m.ev.hid,m.ev.aid]:[m.ev.aid,m.ev.hid]):[exTeamId(F.path,x.a),exTeamId(F.path,x.b)]; }
     if(m){ c.d={ch:m.ev.ch||'',vn:m.ev.vn||''}; exPatch(); }
-    const pats=[[x.a,ids[0]],[x.b,ids[1]]];
+    const pats=[[x.a,ids[0]],[x.b,ids[1]]]; c.sid=ids;
     const sum=(async()=>{ if(!m||giDone(x)||(F.path!==EX_FB&&F.path!==EX_BK))return; const j=await giTry(EX_SITE+F.path+'/summary?event='+m.ev.id), P=j.predictor||{}, H=P.homeTeam||{}, g=parseFloat(H.gameProjection), wp=j.winprobability||[], lw=m.ev.st==='in'&&wp.length?wp[wp.length-1].homeWinPercentage:null, hp=typeof lw==='number'?lw:g>0&&g<100?g/100:null; if(hp!=null){ c.p=m.sw?hp:1-hp; c.lp=typeof lw==='number'; }
       const pc=(j.pickcenter||[])[0], sp=pc&&pc.spread; c.line=typeof sp==='number'?(sp===0?'Even spread.':`${(sp<0)===!!m.sw?x.a:x.b} is favored by ${Math.abs(sp)}.`):''; exPatch(); })().catch(()=>{});
     if((F.path===EX_HK||x.feed==='fcs'||(F.path===EX_BB&&!giSeries(x)))&&!giDone(x)){ const f=x.feed; if(!GI['r_'+f]&&!(EX.rt[f]&&Date.now()-EX.rt[f].at<864e5)){ GI['r_'+f]=true; exRatings(f).then(()=>{ exSave(); exPatch(); }).catch(()=>{}).finally(()=>{ GI['r_'+f]=false; }); } }
@@ -8307,7 +8373,7 @@ async function giLoad(key){
     const news=giDone(x)?null:Promise.all([...pats.map(([t,id],i)=>id?giNews(F.path,x,t,id).catch(()=>[]):[]),x.feed==='cfb'?giCoach(x,ids).catch(()=>[]):[]]).then(L=>{ const co=L[2]; c.news=[...co,...[0,1].flatMap(i=>L[i].filter(n=>!(n.co&&co.some(k=>k.team===n.team))).sort((a,b)=>a.co-b.co||b.t-a.t).slice(0,3))].slice(0,6); exPatch(); });
     await Promise.all([sum,team,news]); if(!giDone(x)&&c.T){ const L=await Promise.all(pats.map(([t,id],i)=>c.T[i]&&id?(F.path===EX_FB||F.path===EX_BK?giOut(F.path,t,id,c.T[i]):giOutNC(F.path===EX_HK,t,c.T[i])).catch(()=>[]):[])); c.out=L.flat(); }
   }catch(e){ c.err=true; }
-  c.busy=false; c.at=Date.now(); exPatch();
+  c.busy=false; c.at=Date.now(); exPatch(); if(c.T&&c.sid)serLoad(x,F,c.sid,c).catch(()=>{ if(!c.ser||!c.ser.g){ c.ser={err:true}; c.at=0; } }).finally(exPatch);
 }
 // This season's games for one team, up to (not including) this one
 async function giTeam(x,F,id,eid){
@@ -8316,9 +8382,9 @@ async function giTeam(x,F,id,eid){
   const cut=x.t!=null?x.t-36e5:x.iso?easternToMs(x.iso.slice(0,10)+'T00:00'):Date.now(), seen={}, all=[]; let rank=0;
   ev.forEach(e=>{ if(seen[e.id])return; seen[e.id]=1; const k=(e.competitions||[])[0]; if(!k)return; const q=k.competitors||[], me=q.find(z=>String(z.team.id)===String(id)), op=q.find(z=>z!==me); if(!me||!op)return; if(String(e.id)===String(eid)){ const r=(me.curatedRank||{}).current; if(r>0&&r<26)rank=r; }
     const st=(k.status||{}).type||{}; if(!st.completed||/CANCEL|POSTPON/.test(st.name||''))return; const v=z=>parseInt(z.score&&(z.score.displayValue!=null?z.score.displayValue:z.score),10), f=v(me), z=v(op); if(isNaN(f)||isNaN(z))return; const t=Date.parse(e.date), r=(op.curatedRank||{}).current, D=new Date(t);
-    all.push({id:String(e.id),t,rc:((me.record||[]).find(q=>q.type==='total')||{}).displayValue||'',d:D.toLocaleDateString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}),v:k.neutralSite||me.homeAway==='home'?'vs':'@',home:!k.neutralSite&&me.homeAway==='home',away:!k.neutralSite&&me.homeAway==='away',o:op.team.location||op.team.shortDisplayName||op.team.displayName,logo:((((op.team.logos||[]).find(l=>(l.rel||[]).includes('dark'))||(op.team.logos||[])[0]||{}).href)||'').replace('http:','https:'),rk:r>0&&r<26?r:0,f,z,r:f>z||(me.winner===true)?'W':f<z||(op.winner===true)?'L':'T',ot:(/(\d*OT|SO)\b/.exec(st.shortDetail||'')||[])[1]||''}); });
+    all.push({id:String(e.id),t,oid:String(op.team.id),so:/\bSO\b/.test(st.shortDetail||'')||undefined,rc:((me.record||[]).find(q=>q.type==='total')||{}).displayValue||'',d:D.toLocaleDateString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}),v:k.neutralSite||me.homeAway==='home'?'vs':'@',home:!k.neutralSite&&me.homeAway==='home',away:!k.neutralSite&&me.homeAway==='away',o:op.team.location||op.team.shortDisplayName||op.team.displayName,logo:((((op.team.logos||[]).find(l=>(l.rel||[]).includes('dark'))||(op.team.logos||[])[0]||{}).href)||'').replace('http:','https:'),rk:r>0&&r<26?r:0,f,z,r:f>z||(me.winner===true)?'W':f<z||(op.winner===true)?'L':'T',ot:(/(\d*OT|SO)\b/.exec(st.shortDetail||'')||[])[1]||''}); });
   all.sort((a,b)=>a.t-b.t); if(!sum&&all.length)sum=all[all.length-1].rc; const n=(L,k)=>L.filter(g=>g.r===k).length, g=all.filter(q=>q.t<cut&&q.id!==String(eid)), S1=[n(all,'W'),n(all,'L'),n(all,'T')], ok=!!sum&&sum.split('-').map(Number).concat([0]).slice(0,3).join()===S1.join();
-  return {g,w:n(g,'W'),l:n(g,'L'),t:n(g,'T'),rank,y,ok}; // ok = the games add up to the record ESPN lists
+  return {g,w:n(g,'W'),l:n(g,'L'),t:n(g,'T'),rank,y,ok,full:!sum||all.length>=sum.split('-').reduce((p,q)=>p+ +q,0)}; // ok = the games add up to the record ESPN lists
 }
 // Past seasons. They never change, so each is read once and kept on this device.
 let _giH=null; function giStore(){ if(!_giH){ try{ _giH=JSON.parse(localStorage.getItem(GI_H)||'{}')||{}; }catch(e){ _giH={}; } } return _giH; }
