@@ -412,7 +412,7 @@ select.finput option{background:#1a1d27}
 .msbar{display:flex;align-items:center;gap:8px;margin:18px 0 12px}.msbar b{flex:1;text-align:center;font:800 19px var(--fd);text-transform:uppercase;letter-spacing:.3px}.msbar .btn{width:52px;min-height:46px;padding:0;flex:none;font-size:15px}.mscal{position:relative;overflow:hidden;width:52px;height:46px;box-sizing:border-box;flex:none;border:1px solid var(--br);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--ac);cursor:pointer}.mscal input{position:absolute;left:0;top:0;width:52px;height:46px;opacity:0;font-size:16px;cursor:pointer}.msp{margin:0 0 4px}.msp button{padding:0 2px}.msp button:first-child{font-size:16px}.mspt{font:800 15px var(--fd);text-transform:uppercase;letter-spacing:.3px;margin:16px 0 8px}.mst{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:2px 14px;margin:10px 0 0}.mst .fvg:first-child{border-top:0}
 .sgl .sgt img[src^="data:"],.lga img[src^="data:"]{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
 .hpc{background:var(--sf);border:1px solid var(--br);border-radius:10px;padding:14px;margin-bottom:12px}.hph{font-family:var(--fd);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ac);margin-bottom:4px}
-.sgd{border-collapse:collapse;width:100%;max-width:760px;table-layout:fixed}.sgd th:first-child,.sgd td:first-child{width:28%!important;min-width:0!important;max-width:none!important;padding:7px 6px!important;white-space:normal!important;line-height:1.25}.sgd th:not(:first-child),.sgd td:not(:first-child){min-width:0!important;padding:6px 2px!important}.sgd th div{max-width:100%!important}.sgd td>div{flex-wrap:wrap}.gsc{font-family:var(--fd);font-size:12.5px;font-weight:800;color:var(--tx);margin-top:3px;line-height:1.25}.gsc small{display:block;font-size:11px;font-weight:700;color:var(--mu)}.gsc.on small{color:#ff8080}</style>
+.sgd{border-collapse:collapse;width:100%;max-width:760px;table-layout:fixed}.sgd th:first-child,.sgd td:first-child{width:32%!important;min-width:0!important;max-width:none!important;padding:5px 6px!important;white-space:normal!important;line-height:1.25}.sgd th:not(:first-child),.sgd td:not(:first-child){min-width:0!important;padding:4px 2px!important}.sgd th div{max-width:100%!important}.sgd td>div{flex-wrap:wrap}.gsx{font-family:var(--fd);font-size:13px;font-weight:800;color:var(--tx);white-space:nowrap}.gsx.v{font-size:10px;font-weight:600;color:var(--mu)}.gsc{font-family:var(--fd);font-size:11px;font-weight:700;color:var(--mu);line-height:1.3;white-space:nowrap}.gsc b{color:var(--tx);font-size:12px;font-weight:800}.gsc.on i{color:#ff8080}.gsc i{font-style:normal}</style>
 <!-- Cloud-sync library is loaded from JavaScript (see loadCloudLibrary below), and ONLY when
      the app is online. The offline build skips it entirely, so it never makes a failed request. -->
 </head>
@@ -7994,15 +7994,16 @@ function rEspnAdd(sport,wk){
     <div id="es-list" style="max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch"></div><button id="es-btn" class="btn bp" style="width:100%;min-height:46px;margin-top:10px;font-size:15px" onclick="esAdd()">Pick some games</button></div>`;
 }
 // ── In-place updates ── live numbers refresh without redrawing the page you're on.
-// Summary Grid: the score under a game while it's on, and the final after it. Nothing before kickoff but the time.
-function gscHTML(key){
-  const R=gRaw(key), done=R&&(R.win||R.tie); if(!R||R.prop||!R.a.name||!R.b.name)return ''; const x=stGame(key); let sc=null, st='', on=false;
-  if(done){ const f=x&&(x.fs||fsGet(key,R.a.name)); if(f&&(R.tie?f.a===f.b:f.a!==f.b&&(f.a>f.b?R.a.name:R.b.name)===R.win)){ sc=[f.a,f.b]; st=R.tie?'Tie':String(f.det||'Final'); } else st=''; }
-  else if(x&&R.lock&&!giSeries(x)){ const q=exProb(x), v=q&&q.ev; if(v&&(v.st==='in'||v.done)){ sc=q.sw?[v.hs,v.as]:[v.as,v.hs]; on=!v.done; st=v.det||'Final'; } }
-  if(!sc&&!done){ const W=gDay(R.g.dtISO); if(W)st=`${Math.abs(W.d-Date.now())<6*864e5?W.wd('short'):W.md}${W.time?' '+W.time+' '+W.ap:''}`; }
-  if(!sc&&!st)return ''; const n=R.bowl!=null;
-  return `<div class="gsc${on?' on':''}">${sc?n?`${esc(teamAbbr(R.a.name))} ${sc[0]}<br>${esc(teamAbbr(R.b.name))} ${sc[1]}`:`${sc[0]}-${sc[1]}`:n?`<small>${esc(teamAbbr(R.a.name))} vs ${esc(teamAbbr(R.b.name))}</small>`:''}<small>${on?'● ':''}${esc(st)}</small></div>`; }
-const EXR={gsc:gscHTML,sm:k=>smHTML(k),bell:k=>lgBell(k),link:lkHTML,live:exLiveHTML,info:giSlot,hero:ntHero,odds:oddsHTML,fin:exFinalsHTML,src:()=>srcHTML('admin'),alerts:ntPageHTML,nudge:ntNudge,bs:brScore,bt:brTime,rk:rkBody};
+// Summary Grid: the score sits between the two teams. The line under it is the clock or the start time, and goes away once the result is official.
+function gscGet(key){
+  const R=gRaw(key), done=R&&(R.win||R.tie); if(!R||R.prop||!R.a.name||!R.b.name)return null; const x=stGame(key), o={R,sc:null,st:'',on:false};
+  if(done){ const f=x&&(x.fs||fsGet(key,R.a.name)); if(f&&(R.tie?f.a===f.b:f.a!==f.b&&(f.a>f.b?R.a.name:R.b.name)===R.win))o.sc=[f.a,f.b]; return o; }
+  if(x&&R.lock&&!giSeries(x)){ const q=exProb(x), v=q&&q.ev; if(v&&(v.st==='in'||v.done)){ o.sc=q.sw?[v.hs,v.as]:[v.as,v.hs]; o.on=!v.done; o.st=v.det||'Final'; return o; } }
+  const W=gDay(R.g.dtISO); if(W)o.st=`${Math.abs(W.d-Date.now())<6*864e5?W.wd('short'):W.md}${W.time?' '+W.time+' '+W.ap:''}`; return o; }
+function gsmHTML(key){ const o=gscGet(key), R=gRaw(key); return o&&o.sc?`<span class="gsx">${o.sc[0]}-${o.sc[1]}</span>`:`<span class="gsx v">${R&&R.host?'at':'vs'}</span>`; }
+function gscHTML(key){ const o=gscGet(key); if(!o)return ''; const R=o.R, ab=t=>esc(teamAbbr(t.name)), m=R.bowl==null?'':o.sc?`<b>${ab(R.a)} ${o.sc[0]}-${o.sc[1]} ${ab(R.b)}</b>`:`${ab(R.a)} ${R.host?'at':'vs'} ${ab(R.b)}`;
+  return m||o.st?`<div class="gsc${o.on?' on':''}">${m}${m&&o.st?'<br>':''}${o.st?`<i>${o.on?'● ':''}${esc(o.st)}</i>`:''}</div>`:''; }
+const EXR={gsc:gscHTML,gsm:gsmHTML,sm:k=>smHTML(k),bell:k=>lgBell(k),link:lkHTML,live:exLiveHTML,info:giSlot,hero:ntHero,odds:oddsHTML,fin:exFinalsHTML,src:()=>srcHTML('admin'),alerts:ntPageHTML,nudge:ntNudge,bs:brScore,bt:brTime,rk:rkBody};
 function exSlot(kind,arg){ let h=''; try{ h=EXR[kind](arg||''); }catch(e){ console.warn('espn view',e); } return `<div data-ex="${kind}" data-exa="${esc(arg||'')}">${h}</div>`; }
 function exPatch(){
   try{ _clearPerfMemo(); }catch(e){}
@@ -8105,7 +8106,7 @@ async function puOff(){ if(PU.busy)return; PU.busy=true; try{ const s=await PU.r
 const NT={pid:'',prefs:{},follows:{},tick:null,at:0,sig:'',sent:0,wait:0,old:false,sheet:null};
 const NT_KEY=pid=>'pem_nt_'+pid, NT_KNOWN='pem_nt_known';
 const NT_KINDS=[['lock','⏰','Picks lock soon','A day before and 2 hours before, only if you have picks left'],['open','📣','New week is open','When there are new games to pick'],['title','🏆','Championships','When anyone wins a title'],['potw','🏅','Player of the Week','When it’s awarded'],['ach','🎖️','My achievements','Only yours'],['rec','📈','My records','Only yours'],['fin','✅','Finals to approve','Admin only'],['quiet','🌙','Quiet from 10 PM to 8 AM','These wait until morning. Game alerts still come through.']];
-const ntBells=f=>{ const p=(EX_FEED[f]||{}).path, L=(start,score,part)=>[['close','Close game',p===EX_FB?'Within 8 points, last 5 minutes':p===EX_BK?'Within 5 points, last 4 minutes':p===EX_HK?'Within 1 goal, last 5 minutes':'Within 2 runs, 8th inning or later'],['final','Final score','And whether you got it right'],...(score?[['score',score,'']]:[]),...(p===EX_FB||p===EX_BK?[['half','Halftime','']]:[]),...(part?[['part',part,'']]:[]),['start',start,'']];
+const ntBells=f=>{ const p=(EX_FEED[f]||{}).path, L=(start,score,part)=>[['start','Start of game',start],['close','Close game',p===EX_FB?'Within 8 points, last 5 minutes':p===EX_BK?'Within 5 points, last 4 minutes':p===EX_HK?'Within 1 goal, last 5 minutes':'Within 2 runs, 8th inning or later'],['final','Final score','And whether you got it right'],...(score?[['score',score,'']]:[]),...(p===EX_FB||p===EX_BK?[['half','Halftime','']]:[]),...(part?[['part',part,'']]:[])];
   return p===EX_FB?L('Kickoff','Every score','End of each quarter'):p===EX_BK?L('Tip-off'):p===EX_HK?L('Puck drop','Every goal','End of each period'):L('First pitch','Every run'); };
 const ntOn=()=>puCan()&&Notification.permission==='granted'&&PU.on;
 function ntSaveLocal(){ try{ localStorage.setItem(NT_KEY(NT.pid),JSON.stringify({p:NT.prefs,f:NT.follows})); }catch(e){} }
@@ -8161,7 +8162,7 @@ function ntTick(){ try{ ntUser(); if(!NT.pid)return; ntLoad(); if(!PU.st&&puCan(
 function ntInit(){ if(OFFLINE)return; setInterval(ntTick,5000); setTimeout(ntTick,3000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden)setTimeout(()=>{ NT.at=0; ntTick(); },800); else ntSync(true); }); }
 // ── The bell on each game ──
 function ntGame(key){ if(/^fv:/.test(key)){ if(!/^fv:baseball:/.test(key)||!bpOpen()||!bpOf(key.split(':')[2]))return null; const x=fvGame(key); return x&&!giDone(x)&&Date.now()<(x.t!=null?x.t:easternToMs(x.iso.slice(0,10)+'T23:00'))+12*36e5?x:null; } return exGames().find(x=>x.key===key&&x.t!=null&&Date.now()<x.t+12*36e5)||null; }
-function ntOpen(key){ const x=ntGame(key); if(!x)return; const ok=ntBells(x.feed).map(b=>b[0]), d=NT.prefs.bell||['close','final'], cur=NT.follows[key]; NT.sheet={key,x,set:(cur&&cur.length?cur:d).filter(t=>ok.includes(t)),all:true,on:!!(cur&&cur.length)}; if(!NT.sheet.set.length)NT.sheet.set=['final']; ntSheet(); }
+function ntOpen(key){ const x=ntGame(key); if(!x)return; const ok=ntBells(x.feed).map(b=>b[0]), d=NT.prefs.bell||['start','close','final'], cur=NT.follows[key]; NT.sheet={key,x,set:(cur&&cur.length?cur:d).filter(t=>ok.includes(t)),all:true,on:!!(cur&&cur.length)}; if(!NT.sheet.set.length)NT.sheet.set=['final']; ntSheet(); }
 function ntClose(){ NT.sheet=null; const e=document.getElementById('ntsheet'); if(e)e.remove(); }
 function ntTog(t){ const s=NT.sheet; s.set=s.set.includes(t)?s.set.filter(q=>q!==t):s.set.concat(t); ntSheet(); }
 const ntSw=on=>`<span class="ntsw${on?' on':''}" aria-hidden="true"></span>`;
@@ -10007,7 +10008,7 @@ function rSummaryGrid(sport,wk){
   const propWord=(nm)=>{ if(!nm)return '—'; const w=String(nm).trim().split(/\s+/)[0]||nm; return w.toUpperCase(); };
   const propCell=(nm,size=26)=>propSideIsTeam(nm)?cellLogo(nm,size)
     :`<div style="font-family:var(--fd);font-size:11px;font-weight:900;letter-spacing:.5px">${esc(propWord(nm))}</div>`;
-  const matchupCell=(g)=>{
+  const matchupCell=(g,key)=>{
     const aw=(g.away||{}).name,hm=(g.home||{}).name;
     if(g.prop===true){
       // Prop row: ⚡ + the question. Over/Under answers are NOT echoed here — every player cell
@@ -10021,12 +10022,9 @@ function rSummaryGrid(sport,wk){
         ${teamSides?`<span style="display:flex;align-items:center;gap:3px;flex:0 0 auto;margin-left:1px">${propCell(aw,20)}<span style="font-size:8px;color:var(--mu)">/</span>${propCell(hm,20)}</span>`:''}
       </div>`;
     }
-    // "at" = home game (away at home); "vs" = neutral site. cfb/hockey only; default "vs".
-    const siteSupport=(sport==='cfb'||sport==='football'||sport==='hockey'||sport==='bball'||sport==='bsb');
-    const sep=(siteSupport&&g.neutral!==true)?'at':'vs';
     return `<div style="display:flex;align-items:center;gap:5px;justify-content:flex-start">
       <div style="display:flex;flex-direction:column;align-items:center;gap:2px">${cellLogo(aw,26)}</div>
-      <span style="font-size:9px;color:var(--mu);font-family:var(--fd)">${sep}</span>
+      ${exSlot('gsm',key)}
       <div style="display:flex;flex-direction:column;align-items:center;gap:2px">${cellLogo(hm,26)}</div>
     </div>`;
   };
@@ -10056,7 +10054,7 @@ function rSummaryGrid(sport,wk){
     const key=`${sport}-w${wk}-g${gi}`;
     const decided=g.winner||g.tie;
     h+=`<tr>
-      <td style="position:sticky;left:0;z-index:1;background:var(--sf);padding:7px 10px;border-bottom:1px solid var(--br);width:150px;min-width:150px;max-width:150px">${matchupCell(g)}${exSlot('gsc',key)}</td>`;
+      <td style="position:sticky;left:0;z-index:1;background:var(--sf);padding:7px 10px;border-bottom:1px solid var(--br);width:150px;min-width:150px;max-width:150px">${matchupCell(g,key)}${exSlot('gsc',key)}</td>`;
     players.forEach(p=>{
       const pick=(S.picks[p.id]||{})[key];
       let bg='transparent',ring='';
@@ -11878,11 +11876,11 @@ function rBracketSummary(bkey,bracket,ptsByRound,maxPts,sportLogo){
   // Use the bracket's own stored round labels (First Round, Second Round, Quarterfinals, …)
   const roundName=(ri)=>rLab(bkey,ri,rounds[ri].label||`Round ${ri+1}`);
   const ptVal=(ri)=>(ptsByRound&&ptsByRound[ri])||1;
-  const ptTag=(n)=>`<span style="font-family:var(--fd);font-size:9px;font-weight:700;color:var(--mu);display:block">${n} pt${n!==1?'s':''}</span>`;
+  const ptTag=(n)=>`<span style="font-family:var(--fd);font-size:9px;font-weight:700;color:var(--mu);margin-left:5px">${n} pt${n!==1?'s':''}</span>`;
 
   // Header: champion row first
   let h=`<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px">
-  <table class="sgd" style="min-width:${95+players.length*40}px">
+  <table style="border-collapse:collapse;min-width:max-content">
     <thead><tr>
       <th style="position:sticky;left:0;z-index:2;background:var(--bg);padding:8px 10px;text-align:left;border-bottom:2px solid var(--br);font-family:var(--fd);font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase">Round</th>`;
   players.forEach(p=>{
@@ -12851,7 +12849,7 @@ function rBaseballSummary(b){
   };
   const roundRow=(label,ptsEach,slots,getPick,getWinner,highlight)=>{
     const bgLabel=highlight?'rgba(232,200,74,.1)':'var(--sf)';const colLabel=highlight?'var(--ac)':'var(--tx)';
-    const ptTag=`<span style="font-family:var(--fd);font-size:9px;font-weight:700;color:var(--mu);display:block">${ptsEach} pt${ptsEach!==1?'s':''}</span>`;
+    const ptTag=`<span style="font-family:var(--fd);font-size:9px;font-weight:700;color:var(--mu);margin-left:5px">${ptsEach} pt${ptsEach!==1?'s':''}</span>`;
     let r=`<tr><td style="position:sticky;left:0;z-index:1;background:${bgLabel};padding:8px 10px;border-bottom:1px solid var(--br);font-family:var(--fd);font-size:11px;font-weight:${highlight?800:700};color:${colLabel};white-space:nowrap">${esc(label)}${ptTag}</td>`;
     players.forEach(p=>{
       const mp=bbPicks(p.id);
@@ -12863,7 +12861,7 @@ function rBaseballSummary(b){
   };
 
   let h=`<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px">
-  <table class="sgd" style="min-width:${95+players.length*40}px">
+  <table style="border-collapse:collapse;min-width:max-content">
     <thead><tr>
       <th style="position:sticky;left:0;z-index:2;background:var(--bg);padding:8px 10px;text-align:left;border-bottom:2px solid var(--br);font-family:var(--fd);font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase">Round</th>`;
   players.forEach(p=>{
