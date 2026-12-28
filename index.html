@@ -412,7 +412,7 @@ select.finput option{background:#1a1d27}
 .msbar{display:flex;align-items:center;gap:8px;margin:18px 0 12px}.msbar b{flex:1;text-align:center;font:800 19px var(--fd);text-transform:uppercase;letter-spacing:.3px}.msbar .btn{width:52px;min-height:46px;padding:0;flex:none;font-size:15px}.mscal{position:relative;overflow:hidden;width:52px;height:46px;box-sizing:border-box;flex:none;border:1px solid var(--br);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--ac);cursor:pointer}.mscal input{position:absolute;left:0;top:0;width:52px;height:46px;opacity:0;font-size:16px;cursor:pointer}.msp{margin:0 0 4px}.msp button{padding:0 2px}.msp button:first-child{font-size:16px}.mspt{font:800 15px var(--fd);text-transform:uppercase;letter-spacing:.3px;margin:16px 0 8px}.mst{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:2px 14px;margin:10px 0 0}.mst .fvg:first-child{border-top:0}
 .sgl .sgt img[src^="data:"],.lga img[src^="data:"]{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
 .hpc{background:var(--sf);border:1px solid var(--br);border-radius:10px;padding:14px;margin-bottom:12px}.hph{font-family:var(--fd);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ac);margin-bottom:4px}
-.sgd{border-collapse:collapse;width:100%;max-width:760px;table-layout:fixed}.sgd th:first-child,.sgd td:first-child{width:32%!important;min-width:0!important;max-width:none!important;padding:5px 6px!important;white-space:normal!important;line-height:1.25}.sgd th:not(:first-child),.sgd td:not(:first-child){min-width:0!important;padding:4px 2px!important}.sgd th div{max-width:100%!important}.sgd td>div{flex-wrap:wrap}.gsx{font-family:var(--fd);font-size:13px;font-weight:800;color:var(--tx);white-space:nowrap}.gsx.v{font-size:10px;font-weight:600;color:var(--mu)}.gsc{font-family:var(--fd);font-size:11px;font-weight:700;color:var(--mu);line-height:1.3;white-space:nowrap}.gsc b{color:var(--tx);font-size:12px;font-weight:800}.gsc.on i{color:#ff8080}.gsc i{font-style:normal}</style>
+.sgd{border-collapse:collapse;width:100%;max-width:760px;table-layout:fixed}.sgd th:first-child,.sgd td:first-child{width:32%!important;min-width:0!important;max-width:none!important;padding:5px 6px!important;white-space:normal!important;line-height:1.25}.sgd th:not(:first-child),.sgd td:not(:first-child){min-width:0!important;padding:4px 2px!important}.sgd th div{max-width:100%!important}.sgd td>div{flex-wrap:wrap}.gsx{font-family:var(--fd);font-size:13px;font-weight:800;color:var(--tx);white-space:nowrap}.gsx.v{font-size:10px;font-weight:600;color:var(--mu)}.gsc{font-family:var(--fd);font-size:11px;font-weight:700;color:var(--mu);line-height:1.3;white-space:nowrap}.gsc b{color:var(--tx);font-size:12px;font-weight:800}.gsc.on i{color:#ff8080}.gsc i{font-style:normal}.pcs{margin-bottom:10px}.pcs>.sh{margin:14px 0 10px}.pco{font-size:14px;color:var(--mu);margin:7px 2px 4px}.gsl{display:flex;align-items:center;gap:5px;margin:2px 0}.gsl img{object-fit:contain;flex:none}</style>
 <!-- Cloud-sync library is loaded from JavaScript (see loadCloudLibrary below), and ONLY when
      the app is online. The offline build skips it entirely, so it never makes a failed request. -->
 </head>
@@ -1638,7 +1638,13 @@ function stripDiffOnlyFields(o){ if(!o||typeof o!=='object')return o; NONSYNC_DI
 // Newest first. `current:true` marks the version whose notes show in the "What's new" blurb.
 // From here, versions increment by 0.0.1 (1.0.1, 1.0.2, ...). Add a new entry on top per release.
 const CHANGELOG=[
-  {v:'1.22.20', date:'12/28/26', current:true, title:'Scores in the Summary Grid', notes:[
+  {v:'1.22.21', date:'12/28/26', current:true, title:'Playoff Games', notes:[
+    'Once playoff picks lock, the games in the current round show as cards above the bracket. You get the time, channel, line, live score, everyone’s picks and the alert bell.',
+    'If your pick is already out, the card tells you.',
+    'Bowls in the Summary Grid show logos, like the regular season.',
+    'The bell has Start of game at the top of the list.',
+  ]},
+  {v:'1.22.20', date:'12/28/26', current:false, title:'Scores in the Summary Grid', notes:[
     'Summary Grid shows the live score under each game, and the final when it’s over.',
     'Summary Grid fits your phone, so you see everyone without sliding.',
     'The tabs on each sport’s page are one row that slides.',
@@ -8001,8 +8007,8 @@ function gscGet(key){
   if(x&&R.lock&&!giSeries(x)){ const q=exProb(x), v=q&&q.ev; if(v&&(v.st==='in'||v.done)){ o.sc=q.sw?[v.hs,v.as]:[v.as,v.hs]; o.on=!v.done; o.st=v.det||'Final'; return o; } }
   const W=gDay(R.g.dtISO); if(W)o.st=`${Math.abs(W.d-Date.now())<6*864e5?W.wd('short'):W.md}${W.time?' '+W.time+' '+W.ap:''}`; return o; }
 function gsmHTML(key){ const o=gscGet(key), R=gRaw(key); return o&&o.sc?`<span class="gsx">${o.sc[0]}-${o.sc[1]}</span>`:`<span class="gsx v">${R&&R.host?'at':'vs'}</span>`; }
-function gscHTML(key){ const o=gscGet(key); if(!o)return ''; const R=o.R, ab=t=>esc(teamAbbr(t.name)), m=R.bowl==null?'':o.sc?`<b>${ab(R.a)} ${o.sc[0]}-${o.sc[1]} ${ab(R.b)}</b>`:`${ab(R.a)} ${R.host?'at':'vs'} ${ab(R.b)}`;
-  return m||o.st?`<div class="gsc${o.on?' on':''}">${m}${m&&o.st?'<br>':''}${o.st?`<i>${o.on?'● ':''}${esc(o.st)}</i>`:''}</div>`:''; }
+function gscHTML(key){ const o=gscGet(key); if(!o)return ''; const R=o.R, ab=t=>{ const u=lu(t.name,R.sp), f=`<span style="${u?'display:none':''}">${esc(teamAbbr(t.name))}</span>`; return (u?`<img src="${u}" width="24" height="24" alt="${esc(t.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display=''">`:'')+f; }, m=R.bowl==null?'':o.sc?`<b class="gsl">${ab(R.a)}<span class="gsx">${o.sc[0]}-${o.sc[1]}</span>${ab(R.b)}</b>`:`<b class="gsl">${ab(R.a)}<span class="gsx v">${R.host?'at':'vs'}</span>${ab(R.b)}</b>`;
+  return m||o.st?`<div class="gsc${o.on?' on':''}">${m}${o.st?`<i>${o.on?'● ':''}${esc(o.st)}</i>`:''}</div>`:''; }
 const EXR={gsc:gscHTML,gsm:gsmHTML,sm:k=>smHTML(k),bell:k=>lgBell(k),link:lkHTML,live:exLiveHTML,info:giSlot,hero:ntHero,odds:oddsHTML,fin:exFinalsHTML,src:()=>srcHTML('admin'),alerts:ntPageHTML,nudge:ntNudge,bs:brScore,bt:brTime,rk:rkBody};
 function exSlot(kind,arg){ let h=''; try{ h=EXR[kind](arg||''); }catch(e){ console.warn('espn view',e); } return `<div data-ex="${kind}" data-exa="${esc(arg||'')}">${h}</div>`; }
 function exPatch(){
@@ -8527,7 +8533,7 @@ function msWG(){ // details of followed games that aren't on our slate, for the 
   if(!CLOUD.pulled)return;
   const L=msWatch().map(w=>({w,k:msWKey(w)})).filter(z=>ntFol(z.k)&&z.w.t>Date.now()-12*36e5).slice(-40).map(({w,k})=>{ const x=fvGame(k), F=x&&EX_FEED[x.feed]; return x?{id:String(w.id),f:F.path,g:F.g||0,d:etISO(x.t||w.t,true).replace(/-/g,''),t:x.t||w.t,a:w.a,b:w.b,A:exNames(w.a).slice(0,6),B:exNames(w.b).slice(0,6),x:NT.follows[k]}:null; }).filter(Boolean); if(L.length||NT.prefs.wg)NT.prefs.wg=L; }
 const msToday=()=>etISO(Date.now(),true);
-function msRaw(key,x){ const R=gRaw(key); if(R&&x&&!R.a.name){ const E=((R.g||{}).slots||[]), sd=t=>String((E.find(s=>s&&s.team===t)||{}).seed||''); R.a={name:x.a,rec:'',seed:sd(x.a)}; R.b={name:x.b,rec:'',seed:sd(x.b)}; R.sp=giSport(x); if(!R.name)R.name=exLabel(x); } return R; }
+function msRaw(key,x){ const R=gRaw(key); if(R&&x&&!R.a.name){ const E=((R.g||{}).slots||[]), sd=t=>String((E.find(s=>s&&s.team===t)||{}).seed||''); R.a={name:x.a,rec:'',seed:sd(x.a)}; R.b={name:x.b,rec:'',seed:sd(x.b)}; R.sp=giSport(x); if(!R.name)R.name=exLabel(x); if(x.kind==='br')pcFill(R,x); } return R; }
 // The state each school is in, drawn behind its logo
 // Picks can't be made here. While a pick'em game is open, the link in its corner goes to the page where they can.
 function msPicks(key){ let m; UI.gridTab='picks'; if(m=/^([a-z]+)-w(\d+)-g\d+$/.exec(key)){ setSport(m[1]); if(curWeek(m[1])!==+m[2])setWeek(m[1],+m[2]); } else if(/^bowl:/.test(key)){ UI.posttab='bowls'; UI.postView='picks'; setSport('post'); } else { const bk=key.split('|')[0]; if(bk==='cfp'||bk==='fcs'){ UI.posttab=bk; UI.postView='picks'; setSport('post'); } else setSport(bk==='hockeyPlayoff'?'frozen':bk); }
@@ -8677,6 +8683,19 @@ function lgCard(R,x,key,o){ const {my,done,can,sc,live,st,pl,sp,L,ic}=o, sub=R.p
     return `<button style="--tc:${tc}" class="lgt${i?' r':''}${dk?' dk':''} ${k}${lost?' out':''}${pr?' pr':''}" ${go?`onclick="${esc(go)}"`:'disabled'} ${can?`aria-pressed="${pk}"`:''}><span class="lga">${pr?'<i></i>':t.name?gLogo(t.name,R.sp,50):'<i class="sgf" style="width:50px;height:50px">?</i>'}${sc?`<b class="lgs">${sc[i]}</b>`:''}${k?`<span class="lgk" aria-label="${{p:'Your pick',w:'You got it right',l:'You missed',t:'Tie'}[k]}">${{p:'✓',w:'✓',l:'✗',t:'–'}[k]}</span>`:''}</span><span class="lgn">${rk?`<small>${esc(rk.show)}</small> `:''}${esc(t.name||'TBD')}${R.prop?'':fvStar(t.name,R.sp)}</span>${rec||who.length?`<span class="lgr"><span>${esc(rec)}</span>${who.length?`<span class="sgb">${who.map(p=>`<span title="${esc(p.name)}">${avatarHTML(p,22)}</span>`).join('')}</span>`:''}</span>`:''}</button>`; };
   const hd=R.prop?`<span class="sgq">⚡ ${esc(R.name||'Side bet')}</span>`:`<span class="sgw${live}${done?' fin':''}">${esc(st)}</span>${R.net?`<span class="sgv">${esc(R.net)}</span>`:''}<span class="sgx"></span>${(x?`<button class="sgi" onclick="giOpen('${esc(key)}')" aria-label="Game info for ${esc(R.a.name)} vs. ${esc(R.b.name)}">Game info ›</button>`:'')}${done?msX(key):bellBtn(key,'sgl2',19)||msX(key)}`;
   return `<div class="sg lg"><div class="sgh">${hd}</div>${sub?`<div class="lgx">${esc(sub)}</div>`:''}<div class="lgp">${half(R.a,0)}${half(R.b,1)}</div></div>`; }
+// A bracket game keeps its line, channel and records at ESPN, so the card reads them from there. Nothing is saved.
+function pcFill(R,x){
+  const m=exFind(x), v=m&&!m.ev.off?m.ev:null, g=Object.assign({},R.g); if(!R.g.bowlName)R.name=''; if(!v){ R.g=g; return; }
+  if(v.pr){ R.a.rec=(m.sw?v.pr[1]:v.pr[0])||''; R.b.rec=(m.sw?v.pr[0]:v.pr[1])||''; }
+  if(v.sp!=null&&!R.win){ const n=Math.abs(v.sp); g.line=n?{state:'fav',fav:(v.sp<0)===m.sw?x.a:x.b,pts:n}:{state:'pk',fav:'',pts:null}; }
+  if(!g.dtISO&&v.t)g.dtISO=etISO(v.t,v.tv===false); if(!R.net&&v.ch)R.net=v.ch.replace(/^(ABC), ESPN$/,'$1'); R.g=g; }
+// Once picks lock: the round being played now, as cards. Rounds that are over stay in the bracket.
+function pcHTML(bk){
+  const b=S.brackets&&S.brackets[bk]; if(!b||!b.rounds||!bracketLockOf(bk))return ''; const ri=b.rounds.findIndex(r=>(r.games||[]).some(g=>g&&!g.winner)); if(ri<0)return '';
+  const L=b.rounds[ri].games.map((g,gi)=>({g,a:g&&exSlotTeam(bk,b,ri,gi,0),b:g&&exSlotTeam(bk,b,ri,gi,1)})).filter(q=>q.a&&q.b).map(q=>{ const key=bk+'|'+q.g.id, x=stGame(key), iso=q.g.dtISO||(x&&x.iso)||''; return Object.assign(q,{key,t:iso?easternToMs(dtHasTime(iso)?iso:iso.slice(0,10)+'T23:59'):9e15}); }); if(!L.length)return '';
+  L.sort((p,q)=>!!p.g.winner-!!q.g.winner||(p.g.winner?q.t-p.t:p.t-q.t)); const max=8, all=UI.pcAll===bk, mine=(S.bracketPicks[bk]||{})[SES.pid]||{};
+  const last=ri===b.rounds.length-1, nm=rLab(bk,ri,b.rounds[ri].label||'Round '+(ri+1));
+  return `<div class="pcs"><div class="sh"><div class="st">${esc(nm)}</div></div>${sgOpen()}${(all?L:L.slice(0,max)).map(q=>{ const my=mine[q.g.id]; return smCard(q.key).replace(/<\/div>$/,"")+(my&&my!==q.a&&my!==q.b?`<div class="pco">Your pick, ${esc(my)}, is out.</div>`:"")+"</div>"; }).join('')}${sgEnd()}${L.length>max?`<button class="btn bg_ gsm" onclick="UI.pcAll=${all?`''`:`'${bk}'`};render()">${all?'Show fewer':'Show all '+L.length+' games'}</button>`:''}<div class="sh" style="margin-top:22px"><div class="st">Bracket</div></div></div>`; }
 const smCard=(key,wide)=>`<div class="sgc${wide?' w':''}">${exSlot('sm',key)}</div>`;
 const lgBell=key=>bellBtn(key,'lgb',20);
 // ── Top of the Game info sheet: name, both teams, time or score ──
@@ -11822,6 +11841,7 @@ function rFamPlayoffBracket(bkey,bracket,title,ptsByRound,maxPts,extraByes){
   // Live countdown for players: brackets that carry a date-driven auto-lock show "Picks lock in Xd Xh".
   const lockGroup=bkey==='hockeyPlayoff'?'frozen':bkey;
   if(!lk&&['cfp','fcs','frozen','baseball','madness'].includes(lockGroup))h+=rPostLockStatus(lockGroup,false,false);
+  if(lk)h+=pcHTML(bkey);
   // Round point values
   if(ptsByRound&&bracket.rounds){
     const segs=bracket.rounds.map((r,ri)=>{
@@ -12592,6 +12612,7 @@ function rFamMadness(){
   h+=lk?`<div class="lkban lblock" style="font-size:11px">🔒 Picks locked</div>`
     :`<div class="lkban lbon" style="font-size:11px">📤 Pick all rounds — later rounds show teams you picked</div>`;
   if(!lk)h+=rPostLockStatus('madness',false,false);
+  if(lk)h+=pcHTML('madness');
   const segs=b.rounds.map((r,ri)=>{const nm=ri===b.rounds.length-1?'Champion':rLab('madness',ri,r.label||`Round ${ri+1}`);return `<span style="white-space:nowrap"><b style="color:var(--tx)">${esc(nm)}</b> ${MM_PTS_BY_ROUND[ri]||1}</span>`;});
   h+=`<div style="font-family:var(--fd);font-size:10px;color:var(--mu);margin-bottom:10px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span style="text-transform:uppercase;letter-spacing:.4px;font-weight:700">Points:</span>${segs.join('')}</div>`;
   const myP=(S.bracketPicks.madness||{})[SES.pid]||{};
