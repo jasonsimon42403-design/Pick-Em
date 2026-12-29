@@ -11847,7 +11847,7 @@ function rFamPlayoffBracket(bkey,bracket,title,ptsByRound,maxPts,extraByes){
   const standings=()=>isFootballPost?rCombinedPostLB():rPlayoffLB(bkey,bracket,ptsByRound,maxPts);
   // CFP/FCS: grid/clubhouse/trends live in the shared postseason bar (rFamPost), so this view shows
   // only the bracket. Other playoffs (hockey/MM/baseball) keep their own sub-tabs here.
-  if(isFootballPost){ if(['grid','club','trends'].includes(UI.gridTab))UI.gridTab='picks'; }
+  if(isFootballPost)UI.gridTab='picks';
   else if(lk){
     h+=`<div class="lhrow" data-sk="st" style="overflow-x:auto" role="tablist">
       <button class="subtab ${tab==='picks'?'on':''}" onclick="UI.gridTab='picks';render()">My Bracket</button>
