@@ -8731,7 +8731,7 @@ function lgCard(R,x,key,o){ const {my,done,can,sc,live,st,sit,pl,sp,L,ic}=o, sub
   return `<div class="sg lg"><div class="sgh">${hd}</div>${sub?`<div class="lgx">${esc(sub)}</div>`:''}<div class="lgp">${half(R.a,0)}${half(R.b,1)}</div></div>`; }
 // A bracket game keeps its line, channel and records at ESPN, so the card reads them from there. Nothing is saved.
 function pcFill(R,x){
-  const m=exFind(x), v=m&&!m.ev.off?m.ev:null, g=Object.assign({},R.g); if(!R.g.bowlName)R.name=''; if(!v){ R.g=g; return; }
+  const m=exFind(x), v=m&&!m.ev.off?m.ev:null, g=Object.assign({},R.g); { const Q=S.brackets[x.bk], fin=Q&&Q.rounds&&x.ri===Q.rounds.length-1; R.name=fin&&/^(cfp|fcs)$/.test(x.bk)?titleName(x.bk,R.g):R.g.bowlName?R.name:''; } if(!v){ R.g=g; return; }
   if(v.pr){ R.a.rec=(m.sw?v.pr[1]:v.pr[0])||''; R.b.rec=(m.sw?v.pr[0]:v.pr[1])||''; }
   if(v.sp!=null&&!R.win){ const n=Math.abs(v.sp); g.line=n?{state:'fav',fav:(v.sp<0)===m.sw?x.a:x.b,pts:n}:{state:'pk',fav:'',pts:null}; }
   if(!g.dtISO&&v.t)g.dtISO=etISO(v.t,v.tv===false); if(!R.net&&v.ch)R.net=v.ch.replace(/^(ABC), ESPN$/,'$1'); R.g=g; }
@@ -8750,7 +8750,7 @@ function pcHTML(bk){
   const L=b.rounds[ri].games.map((g,gi)=>({g,a:g&&exSlotTeam(bk,b,ri,gi,0),b:g&&exSlotTeam(bk,b,ri,gi,1)})).filter(q=>q.a&&q.b).map(q=>{ const key=bk+'|'+q.g.id, x=stGame(key), iso=(MV.m[key]||{}).iso||q.g.dtISO||(x&&x.iso)||''; return Object.assign(q,{key,t:iso?easternToMs(dtHasTime(iso)?iso:iso.slice(0,10)+'T23:59'):9e15}); }); if(!L.length)return '';
   const mine=(S.bracketPicks[bk]||{})[SES.pid]||{}, card=q=>{ const my=mine[q.g.id]; return smCard(q.key).replace(/<\/div>$/,'')+(my&&my!==q.a&&my!==q.b?`<div class="pco">Your pick, ${esc(my)}, is out.</div>`:'')+'</div>'; };
   return pcWrap(rLab(bk,ri,b.rounds[ri].label||'Round '+(ri+1)),L.filter(q=>!q.g.winner).sort((p,q)=>p.t-q.t).map(card),L.filter(q=>q.g.winner).sort((p,q)=>q.t-p.t).map(card),bk); }
-const card2=(t,c)=>{ const a=teamAccent(t), q=v=>String(v).toLowerCase(); return q(a)===q(c)?teamColor(t):a; };
+const card2=(t,c)=>{ const a=teamAccent(t).replace(/^rgba.*/,'#9aa0ad'), q=v=>String(v).toLowerCase(); return q(a)===q(c)?teamColor(t):a; };
 // ── Bases and outs ── ESPN tracks these live for the NCAA tournament and only a few games before it. No data, no diamond.
 const SIT={};
 const sitOf=j=>j&&typeof j.outs==='number'?{b:[!!j.onFirst,!!j.onSecond,!!j.onThird],o:Math.max(0,Math.min(3,j.outs))}:null;
@@ -11226,25 +11226,24 @@ function rCFPBowlEditor(b){
       </div>`;
     });
   });
-  // National Championship — the single game in the final round.
-  const champ=b.rounds[last]&&b.rounds[last].games[0];
-  if(champ){
-    h+=`<div style="font-family:var(--fd);font-size:11px;font-weight:700;color:var(--ac);text-transform:uppercase;margin:10px 0 6px">🏆 National Championship</div>
-      <div class="gcard" style="padding:9px;margin-bottom:7px">
-        <input class="finput" value="${esc(champ.bowlName||'')}" placeholder="Game name (e.g. CFP National Championship)" style="font-size:11px;padding:5px 7px;margin-bottom:5px" onchange="setCFPBowl(${last},0,'bowlName',this.value)">
-        <input class="finput" value="${esc(champ.bowlLoc||'')}" placeholder="Location (e.g. Atlanta, GA)" style="font-size:11px;padding:5px 7px" onchange="setCFPBowl(${last},0,'bowlLoc',this.value)">
-      </div>`;
-  }
-  return h;
+  return h+rTitleEditor('cfp');
 }
-function setCFPBowl(ri,gi,field,val){
-  const b=S.brackets.cfp;
+// The title game, the same box for CFP and FCS. Left blank, the name is automatic and the place comes from ESPN.
+function rTitleEditor(bk){ const b=S.brackets[bk], last=((b&&b.rounds)||[]).length-1, g=last>0&&b.rounds[last].games[0]; if(!g)return ''; const f='font-size:11px;padding:5px 7px';
+  return `<div style="font-family:var(--fd);font-size:11px;font-weight:700;color:var(--ac);text-transform:uppercase;margin:10px 0 6px">🏆 National Championship</div>
+    <div class="gcard" style="padding:9px;margin-bottom:7px"><div style="font-size:11px;color:var(--mu);margin-bottom:6px">Leave these blank and the app fills them in.</div>
+      <input class="finput" aria-label="Title game name" value="${esc(g.bowlName||'')}" placeholder="${titleName(bk,{})}" style="${f};margin-bottom:5px" onchange="setCFPBowl(${last},0,'bowlName',this.value,'${bk}')">
+      <input class="finput" aria-label="Title game location" value="${esc(g.bowlLoc||'')}" placeholder="${esc(titleLoc(bk,{id:g.id,dtISO:g.dtISO})||'Location')}" style="${f}" onchange="setCFPBowl(${last},0,'bowlLoc',this.value,'${bk}')">
+    </div>`; }
+const titleName=(bk,g)=>{ const t=(g.bowlName||'').trim(); return t&&!/^(the )?national championship( game)?$/i.test(t)?t:({cfp:'CFP ',fcs:'FCS '}[bk]||'')+'National Championship'; };
+function setCFPBowl(ri,gi,field,val,bk){
+  const b=S.brackets[bk||'cfp'];
   if(b.rounds?.[ri]?.games?.[gi]){b.rounds[ri].games[gi][field]=val.trim();sv();}
 }
 function rAdminFCS(){
   const b=S.brackets.fcs;
   let h=rBracketAdminEntry(b,'fcs','football','FCS Playoffs (24-Team)',rFCSByeEntry());
-  return h;
+  return h+`<div class="divider"></div>`+rTitleEditor('fcs');
 }
 
 // Returns true if `team` has a confirmed loss in any round of this bracket
@@ -11405,7 +11404,7 @@ function rBracketVisual(bkey,bracket,famMode,myPicks,cfpByes,fcsByes){
         bowlHdr=`<div style="font-family:var(--fd);font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--ac);padding:3px 6px 1px;text-align:center;line-height:1.25">${game.bowlName?esc(game.bowlName):''}${game.bowlLoc?`<div style="font-weight:600;color:var(--mu);text-transform:none;letter-spacing:0">📍 ${esc(game.bowlLoc)}</div>`:''}</div>`;
       }
       if(ri===rounds.length-1&&ri>0){ // the title game: its name, and where it is
-        const nm=(game.bowlName||'').trim()||({cfp:'CFP ',fcs:'FCS '}[bkey]||'')+'National Championship', lc=bkey==='hockeyPlayoff'?'':titleLoc(bkey,game);
+        const nm=titleName(bkey,game), lc=bkey==='hockeyPlayoff'?'':titleLoc(bkey,game);
         bowlHdr=`<div style="font-family:var(--fd);font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--ac);padding:3px 6px 1px;text-align:center;line-height:1.25">${esc(nm)}${lc?`<div style="font-weight:600;color:var(--mu);text-transform:none;letter-spacing:0">📍 ${esc(lc)}</div>`:''}</div>`;
       }
       let gdiv=`<div style="position:absolute;left:${x}px;top:${gameTop}px;width:${SLOTW}px" class="bgame">`+
@@ -11482,7 +11481,7 @@ function rBracketVisual(bkey,bracket,famMode,myPicks,cfpByes,fcsByes){
           // the actual winner you didn't pick (your pick is the ghost below).
 const topSt=slotBg+(isRightWinner?'box-shadow:inset 0 0 0 2px var(--ok);':'');
           gdiv+=`<div class="bslot" style="flex-direction:column;align-items:stretch;padding:0;gap:0;cursor:${canPickSlot?'pointer':'default'}" ${click}>
-            <div style="display:flex;align-items:center;gap:6px;padding:5px 8px;${topSt}">${team&&seed?seedStr.replace('class="bseed"','class="bseed" style="color:rgba(255,255,255,.85)"'):seedStr}${logoEl}<span class="bsname"${team?` data-full="${esc(team)}"`:''}>${esc(team||'TBD')}</span>${scN}${topBubble}</div>
+            <div style="display:flex;align-items:center;gap:6px;padding:5px 8px;${topSt}">${team&&seed?seedStr.replace('class="bseed"','class="bseed" style="color:rgba(255,255,255,.85)"'):seedStr}${logoEl}<span class="bsname"${team?` data-full="${esc(team)}"`:''}>${esc(team||'TBD')}</span>${scR}${topBubble}</div>
             <div style="display:flex;align-items:center;gap:6px;padding:2px 8px">
               <span class="bseed" style="opacity:0">#</span><div class="bslogo"></div>
               <span style="font-family:var(--fd);font-size:8px;font-weight:700;text-decoration:line-through;color:var(--dn);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ghostTeam)}</span>
