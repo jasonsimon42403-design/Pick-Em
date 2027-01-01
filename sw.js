@@ -11,7 +11,9 @@ self.addEventListener('push', (e) => {
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   e.waitUntil((async () => {
+    const url = (e.notification.data && e.notification.data.url) || './';
     const w = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))[0];
-    if (w) return w.focus(); return self.clients.openWindow((e.notification.data && e.notification.data.url) || './');
+    if (w) { try { const f = (await w.focus()) || w; f.postMessage({ go: url }); return; } catch (x) { /* open it fresh instead */ } }
+    return self.clients.openWindow(url);
   })());
 });
